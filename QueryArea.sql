@@ -1,9 +1,4 @@
 select 
-    *, 
-    sum(NumberAttendance) 
-    over(partition by employeenumber, year(attendancemonth) 
-    order by attendancemonth
-    rows between 0 preceding and 1 following) as MyPartCol
-from tblAttendance
-where AttendanceMonth < '2015-01-01'
-order by EmployeeNumber, AttendanceMonth
+    *,
+    ROW_NUMBER() OVER(PARTITION BY employeenumber, AttendanceMonth ORDER BY employeenumber) as rn
+from (select * from tblAttendance union all select * from tblAttendance) as x
